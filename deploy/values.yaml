@@ -1,4 +1,4 @@
-# BathurstBot, in the namespace dmz-bathurstbot: meshcore-bot v1.1.0 with our config and plugins
+# BathurstBot, in the namespace dmz-bathurstbot: meshcore-bot v1.3.0 with our config and plugins
 # (bathurstbot/), connected over TCP to its companion on the owner's repeater. The companion's
 # address is never here (the repo is public): it comes from OpenBao. The namespace's one path onto
 # the LAN, to the companion's one port, is cluster-platform's (zone-policies/paths.yaml).
@@ -45,7 +45,7 @@ secrets:
 # Backups (R15; cluster-docs spec/design.md, Storage: Backups; O265, O269, O270): each volume
 # below, nightly, to the one R2 bucket by VolSync's restic mover (cluster-platform volsync/), and
 # restored into a scratch volume and checked on the first Sunday of each month
-# (templates/backups.yaml). The bucket, its token and restic's password come from OpenBao,
+# (cluster-helm-charts' backups library, from templates/backups.yaml). The bucket, its token and restic's password come from OpenBao,
 # secret/dmz-bathurstbot/backups (cluster-terraform's stacks/cloudflare), never from here.
 #
 # The schedules are in UTC: VolSync's controller has no time-zone data (its 0.17.0 image), so it
@@ -81,7 +81,7 @@ backups:
   pruneIntervalDays: 7
   restoreTest:
     # The first Sunday of each month at 05:00 in Sydney (O270). The CronJob starts every Sunday
-    # and tests only on the first (templates/backups.yaml).
+    # and tests only on the first (the backups library).
     schedule: "0 5 * * 0"
     timeZone: Australia/Sydney
     # The newest snapshot must be from the night before.

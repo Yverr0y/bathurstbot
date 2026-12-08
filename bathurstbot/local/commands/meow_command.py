@@ -2,7 +2,7 @@
 
 - Only on the region scope au-nsw-bhs ([Meow_Command] scopes, local/config.ini): a meow sent with
   au or au-nsw (which the bot otherwise answers), and a DM (which has no scope), get no reply.
-  meshcore-bot v1.1.0 has no per-command scope setting, so this command checks the scope the
+  meshcore-bot (to v1.3.0) has no per-command scope setting, so this command checks the scope the
   message came in on (message.reply_scope) itself.
 - About 3 times in 4 ([Meow_Command] quote_share) it sends a real line from the film, taken
   verbatim from Wikiquote (data/quotes/meow.txt), picked at random from those that fit; the AI

@@ -1,8 +1,8 @@
 # BathurstBot: meshcore-bot (github.com/agessaman/meshcore-bot, MIT) with BxMesh's config, our own
 # plugins (local/) and their data (data/).
 #
-# meshcore-bot v1.2.0, upstream's own published image, pinned by digest (ghcr.io, read 27 November
-# 2026; its org.opencontainers.image.revision label is 52a5f1c, the v1.2.0 tag's commit). An update
+# meshcore-bot v1.3.0, upstream's own published image, pinned by digest (ghcr.io, read 8 December
+# 2026; its org.opencontainers.image.revision label is 9959ac8, the v1.3.0 tag's commit). An update
 # is a pull request with its changelog, risks and rollback: change both lines together.
 FROM ghcr.io/agessaman/meshcore-bot:1.3.0@sha256:621ace4794e7a8df67f005d13d97ad4c09fb9c092daefa8e4b03e5fd3d52d513
 

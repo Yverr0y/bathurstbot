@@ -1,4 +1,4 @@
-# BathurstBot (meshcore-bot v1.1.0 and our plugins), as upstream's user meshcore (uid 1000;
+# BathurstBot (meshcore-bot v1.3.0 and our plugins), as upstream's user meshcore (uid 1000;
 # bathurstbot/Dockerfile). One pod, never two at once: one TCP client on the companion, one
 # SQLite writer. No pod while bathurstbot.enabled is false. No Service: nothing connects to it.
 {{- $b := .Values.bathurstbot }}
