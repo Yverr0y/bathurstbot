@@ -11,14 +11,14 @@ bathurstbot:
     repository: ghcr.io/bxmesh/bathurstbot/bathurstbot
     tag: "65158d12ec0bdd5d6b5b084bc39a4cbd7c3d6846"  # CI writes the commit SHA here, on the pull request that changed bathurstbot/ (O14)
   # From the 8 December 2026 review (cluster-docs O1209): request the settled minimum (median of
-  # daily lows), limit the peak plus a fifth; figures in cluster-docs docs/reports/resources-2026-12-08.md.
+  # daily lows), limit twice the peak (O1210); figures in cluster-docs docs/reports/resources-2026-12-08.md.
   resources:
     requests:
       cpu: 10m
       memory: 112Mi
     limits:
-      cpu: 300m
-      memory: 192Mi
+      cpu: 500m
+      memory: 320Mi
   # The liveness probe: fails when nothing has come from the companion for staleSeconds (the
   # file LinkWatch touches; keep both equal to [LinkWatch] in bathurstbot/local/config.ini).
   # Two failures a minute apart restart the container, not the pod: same volume, same node.
