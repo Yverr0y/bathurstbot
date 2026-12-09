@@ -1,12 +1,12 @@
 # BathurstBot
 
 BxMesh's MeshCore bot, on `#test`. Built on [meshcore-bot](https://github.com/agessaman/meshcore-bot)
-v1.1.0 (MIT) and deployed to cluster-02. The design, the layout and the rules are in
+v1.3.0 (MIT) and deployed to cluster-02. The design, the layout and the rules are in
 [`zindello-cluster/cluster-docs`](https://github.com/zindello-cluster/cluster-docs).
 
 | Path | What it is |
 | --- | --- |
-| `bathurstbot/` | The image: upstream's own meshcore-bot v1.1.0 image (pinned by digest) with our `config.ini`, the entrypoint that puts the companion's address into it, our plugins (`local/`) and their data (`data/`). Image `ghcr.io/bxmesh/bathurstbot/bathurstbot` |
+| `bathurstbot/` | The image: upstream's own meshcore-bot v1.3.0 image (pinned by digest) with our `config.ini`, the entrypoint that puts the companion's address into it, our plugins (`local/`) and their data (`data/`). Image `ghcr.io/bxmesh/bathurstbot/bathurstbot` |
 | `bathurstbot/tests/` | Unit tests for the config and our plugins, run inside the image by CI (Workers AI faked) |
 | `deploy/` | The chart Argo CD deploys into `dmz-bathurstbot`, from `main`, when the owner syncs (O14) |
 | `.github/workflows/build.yml` | On each pull request: builds the image if it changed, tests it, pushes it tagged with the commit SHA, and writes the tag into `deploy/values.yaml` on the pull request's branch |
