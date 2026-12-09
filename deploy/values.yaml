@@ -10,15 +10,7 @@ bathurstbot:
   image:
     repository: ghcr.io/bxmesh/bathurstbot/bathurstbot
     tag: "74d26c0e75b4c6f984fd8d2958774933455fd24f"  # CI writes the commit SHA here, on the pull request that changed bathurstbot/ (O14)
-  # From the 8 December 2026 review (cluster-docs O1209): request the settled minimum (median of
-  # daily lows), limit twice the peak (O1210); figures in cluster-docs docs/reports/resources-2026-12-08.md.
-  resources:
-    requests:
-      cpu: 10m
-      memory: 112Mi
-    limits:
-      cpu: 500m
-      memory: 320Mi
+  # Its requests and limits are in resources.yaml.
   # The liveness probe: fails when nothing has come from the companion for staleSeconds (the
   # file LinkWatch touches; keep both equal to [LinkWatch] in bathurstbot/local/config.ini).
   # Two failures a minute apart restart the container, not the pod: same volume, same node.
@@ -69,12 +61,7 @@ backups:
     storageClassName: ceph-block
     accessModes: [ReadWriteOnce]
     capacity: 1Gi
-  # The movers' limits (as cluster-platform #104 for Prometheus'): restic sizes its workers by
-  # the CPUs it sees, and with no CPU limit it sees the whole node (48 on the R430) and was
-  # OOM-killed at 1Gi. Go takes its GOMAXPROCS from the CPU limit, so 2 CPUs mean 2 workers. Every
-  # volume here is well under 100 GB and 10,000 files, so 2Gi is ample. No requests, as before.
-  moverResources:
-    limits: {cpu: "2", memory: 2Gi}
+  # The movers' limits (moverResources) are in resources.yaml.
   # Every volume: 30 daily copies (R15), pruned weekly.
   retain:
     daily: 30
@@ -89,7 +76,4 @@ backups:
     # VolSync's own image, the release cluster-platform installs (volsync/), pinned by tag and
     # digest (quay.io, read 4 November 2026): the same restic as the movers.
     image: quay.io/backube/volsync:0.17.0@sha256:bbc884d4fa108534260025bf1255a1010ebb6bb8dac9ba4f4a77f437ca7f8fbd
-    resources:
-      requests: {cpu: 100m, memory: 256Mi}
-      # The same CPU limit as the movers: it bounds restic's workers.
-      limits: {cpu: "2", memory: 2Gi}
+    # Its requests and limits are in resources.yaml.
