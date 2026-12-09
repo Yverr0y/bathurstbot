@@ -19,13 +19,11 @@ bathurstbot:
 backups:
   # VolSync's restic mover, one Job per volume (backups.volumes in values.yaml). No requests.
   # review: dmz-bathurstbot/volsync-src-bathurstbot-data/restic
-  # review: keep limit, CPU 2: Go takes restic's GOMAXPROCS from the CPU limit, so 2 CPUs mean 2 workers; with none it saw the whole node and was OOM-killed at 1Gi (cluster-platform #104)
   moverResources:
     limits: {cpu: "2", memory: 2Gi}
   restoreTest:
     # Not measured yet (no run in the 8 December 2026 review's window).
     # review: dmz-bathurstbot/restore-test-bathurstbot-data/restore-test
-    # review: keep limit, CPU 2, the movers' own: it bounds restic's workers
     resources:
       requests: {cpu: 100m, memory: 256Mi}
       limits: {cpu: "2", memory: 2Gi}
